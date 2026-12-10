@@ -27,6 +27,7 @@ export interface TaskFilters {
     status: TaskStatus | '';
     priority: TaskPriority | '';
     type: TaskableType | '';
+    mine: boolean;
 }
 
 export interface Prefill {

@@ -9,21 +9,24 @@ import type { Product, ProductStatus } from '../../types/product';
 interface Props {
     products: Paginated<Product>;
     filters: { search: string; status: ProductStatus | '' };
+    can_create: boolean;
 }
 
-export default function Index({ products, filters }: Props) {
+export default function Index({ products, filters, can_create }: Props) {
     return (
         <AppLayout>
             <Head title="Products" />
 
             <div className="mb-6 flex items-center justify-between">
                 <h1 className="text-xl font-semibold">Products</h1>
-                <Link
-                    href="/products/create"
-                    className="rounded-md border border-gray-900 bg-gray-900 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
-                >
-                    New product
-                </Link>
+                {can_create && (
+                    <Link
+                        href="/products/create"
+                        className="rounded-md border border-gray-900 bg-gray-900 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
+                    >
+                        New product
+                    </Link>
+                )}
             </div>
 
             <Form action="/products" method="get" className="mb-4 flex gap-2 text-sm">
@@ -82,21 +85,25 @@ export default function Index({ products, filters }: Props) {
                                 </td>
                                 <td className="px-4 py-2">{product.open_tasks_count ?? 0}</td>
                                 <td className="flex justify-end gap-3 px-4 py-2">
-                                    <Link
-                                        href={`/products/${product.id}/edit`}
-                                        className="text-gray-700 hover:text-gray-900"
-                                    >
-                                        Edit
-                                    </Link>
-                                    <Link
-                                        href={`/products/${product.id}`}
-                                        method="delete"
-                                        as="button"
-                                        onBefore={() => confirm(`Delete ${product.name}?`)}
-                                        className="text-red-700 hover:text-red-900"
-                                    >
-                                        Delete
-                                    </Link>
+                                    {product.can?.update && (
+                                        <Link
+                                            href={`/products/${product.id}/edit`}
+                                            className="text-gray-700 hover:text-gray-900"
+                                        >
+                                            Edit
+                                        </Link>
+                                    )}
+                                    {product.can?.delete && (
+                                        <Link
+                                            href={`/products/${product.id}`}
+                                            method="delete"
+                                            as="button"
+                                            onBefore={() => confirm(`Delete ${product.name}?`)}
+                                            className="text-red-700 hover:text-red-900"
+                                        >
+                                            Delete
+                                        </Link>
+                                    )}
                                 </td>
                             </tr>
                         ))}

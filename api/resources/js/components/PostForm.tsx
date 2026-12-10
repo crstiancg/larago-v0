@@ -6,7 +6,6 @@ import type { Option, Post } from '../types/post';
 interface Props {
     action: string;
     method: 'post' | 'put';
-    users: Option[];
     products: Option[];
     post?: Post;
     submitLabel: string;
@@ -21,7 +20,7 @@ interface Row {
 
 const inputClass = 'w-full rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm';
 
-export default function PostForm({ action, method, users, products, post, submitLabel }: Props) {
+export default function PostForm({ action, method, products, post, submitLabel }: Props) {
     const nextKey = useRef(0);
     const newKey = () => nextKey.current++;
 
@@ -41,29 +40,10 @@ export default function PostForm({ action, method, users, products, post, submit
         ]);
     const removeRow = (key: number) => setRows((current) => current.filter((row) => row.key !== key));
 
-    if (users.length === 0) {
-        return (
-            <p className="max-w-xl rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-                There are no users yet. A post needs an author, so create a user first.
-            </p>
-        );
-    }
-
     return (
         <Form action={action} method={method} className="flex max-w-2xl flex-col gap-4">
             {({ errors, processing }) => (
                 <>
-                    <Field label="Author" error={errors.user_id}>
-                        <select name="user_id" defaultValue={post?.user_id ?? ''} className={inputClass}>
-                            <option value="">Select an author</option>
-                            {users.map((user) => (
-                                <option key={user.id} value={user.id}>
-                                    {user.name}
-                                </option>
-                            ))}
-                        </select>
-                    </Field>
-
                     <Field label="Title" error={errors.title}>
                         <input name="title" defaultValue={post?.title} className={inputClass} />
                     </Field>

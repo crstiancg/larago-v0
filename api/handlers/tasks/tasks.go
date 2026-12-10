@@ -25,6 +25,7 @@ type Filters struct {
 	Status   models.TaskStatus   `json:"status"`
 	Priority models.TaskPriority `json:"priority"`
 	Type     string              `json:"type"`
+	Mine     bool                `json:"mine"`
 }
 
 func (f *Filters) Rules() validation.Rules {
@@ -153,6 +154,9 @@ func Index(r *web.Request) *web.Response {
 		When(filters.Type != "", func(q *model.Builder[models.Task]) *model.Builder[models.Task] {
 			return q.WhereEq("taskable_type", filters.Type)
 		}).
+		When(filters.Mine, func(q *model.Builder[models.Task]) *model.Builder[models.Task] {
+			return q.WhereEq("user_id", models.CurrentUser(r).ID)
+		}).
 		When(filters.Search != "", func(q *model.Builder[models.Task]) *model.Builder[models.Task] {
 			return q.WhereLike("title", support.Contains(filters.Search), false)
 		}).
@@ -162,12 +166,16 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	tasks = tasks.Appends(url.Values{
+	appends := url.Values{
 		"search":   {filters.Search},
 		"status":   {string(filters.Status)},
 		"priority": {string(filters.Priority)},
 		"type":     {filters.Type},
-	})
+	}
+	if filters.Mine {
+		appends.Set("mine", "1")
+	}
+	tasks = tasks.Appends(appends)
 
 	return inertia.Render("Tasks/Index", inertia.Props{"tasks": tasks, "filters": filters})
 }

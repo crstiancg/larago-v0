@@ -40,7 +40,9 @@ func TestAdminsCanManageProducts(t *testing.T) {
 	path := fmt.Sprintf("/products/%d", product.ID)
 
 	client.Get("/products/create").AssertOK()
-	client.Post("/products", validProduct()).AssertRedirect("/products")
+	created := validProduct()
+	created.Set("slug", "a-new-product")
+	client.Post("/products", created).AssertRedirect("/products")
 	client.Get(path + "/edit").AssertOK()
 	client.Put(path, validProduct()).AssertRedirect(path)
 	client.Delete(path).AssertRedirect("/products")

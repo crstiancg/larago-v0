@@ -1,8 +1,12 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
+import type { SharedProps } from '../types/auth';
+
 export default function AppLayout({ children }: { children: ReactNode }) {
-    const { toast } = usePage().flash;
+    const page = usePage<SharedProps>();
+    const { toast } = page.flash;
+    const user = page.props.auth.user;
 
     return (
         <div className="min-h-screen bg-gray-50 text-gray-900">
@@ -20,6 +24,24 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     <Link href="/tasks" className="text-gray-700 hover:text-gray-900">
                         Tasks
                     </Link>
+
+                    {user && (
+                        <div className="ml-auto flex items-center gap-3">
+                            <span className="text-gray-700">{user.name}</span>
+                            {user.is_admin && (
+                                <span className="rounded-full bg-gray-900 px-2 py-0.5 text-xs font-medium text-white">
+                                    Admin
+                                </span>
+                            )}
+                            <button
+                                type="button"
+                                onClick={() => router.post('/logout')}
+                                className="rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-50"
+                            >
+                                Log out
+                            </button>
+                        </div>
+                    )}
                 </nav>
             </header>
 

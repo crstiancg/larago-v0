@@ -3,9 +3,10 @@ import { Head, Link } from '@inertiajs/react';
 import StatusBadge from '../../components/StatusBadge';
 import TaskList from '../../components/TaskList';
 import AppLayout from '../../layouts/AppLayout';
+import type { Abilities } from '../../types/auth';
 import type { Product } from '../../types/product';
 
-export default function Show({ product }: { product: Product }) {
+export default function Show({ product, can }: { product: Product; can: Abilities }) {
     return (
         <AppLayout>
             <Head title={product.name} />
@@ -13,21 +14,25 @@ export default function Show({ product }: { product: Product }) {
             <div className="mb-6 flex items-center justify-between">
                 <h1 className="text-xl font-semibold">{product.name}</h1>
                 <div className="flex items-center gap-3 text-sm">
-                    <Link
-                        href={`/products/${product.id}/edit`}
-                        className="rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50"
-                    >
-                        Edit
-                    </Link>
-                    <Link
-                        href={`/products/${product.id}`}
-                        method="delete"
-                        as="button"
-                        onBefore={() => confirm('Delete this product?')}
-                        className="rounded-md border border-red-300 px-3 py-1.5 text-red-700 hover:bg-red-50"
-                    >
-                        Delete
-                    </Link>
+                    {can.update && (
+                        <Link
+                            href={`/products/${product.id}/edit`}
+                            className="rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50"
+                        >
+                            Edit
+                        </Link>
+                    )}
+                    {can.delete && (
+                        <Link
+                            href={`/products/${product.id}`}
+                            method="delete"
+                            as="button"
+                            onBefore={() => confirm('Delete this product?')}
+                            className="rounded-md border border-red-300 px-3 py-1.5 text-red-700 hover:bg-red-50"
+                        >
+                            Delete
+                        </Link>
+                    )}
                 </div>
             </div>
 

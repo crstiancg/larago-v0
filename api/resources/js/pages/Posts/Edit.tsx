@@ -6,11 +6,10 @@ import type { Option, Post } from '../../types/post';
 
 interface Props {
     post: Post;
-    users: Option[];
     products: Option[];
 }
 
-export default function Edit({ post, users, products }: Props) {
+export default function Edit({ post, products }: Props) {
     return (
         <AppLayout>
             <Head title={`Edit ${post.title}`} />
@@ -20,7 +19,6 @@ export default function Edit({ post, users, products }: Props) {
             <PostForm
                 action={`/posts/${post.id}`}
                 method="put"
-                users={users}
                 products={products}
                 post={post}
                 submitLabel="Save changes"

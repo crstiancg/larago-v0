@@ -1,3 +1,4 @@
+import type { Abilities } from './auth';
 import type { Post } from './post';
 import type { Task } from './task';
 
@@ -16,4 +17,5 @@ export interface Product {
     posts?: Post[];
     tasks?: Task[];
     open_tasks_count?: number;
+    can?: Abilities;
 }

@@ -53,6 +53,10 @@ export default function Index({ tasks, filters }: Props) {
                     <option value="post">Posts</option>
                     <option value="product">Products</option>
                 </select>
+                <label className="flex items-center gap-2">
+                    <input type="checkbox" name="mine" value="1" defaultChecked={filters.mine} />
+                    Assigned to me
+                </label>
                 <button type="submit" className="rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50">
                     Filter
                 </button>

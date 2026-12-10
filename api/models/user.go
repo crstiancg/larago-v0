@@ -17,7 +17,7 @@ type User struct {
 	Password        string     `json:"-"`
 	RememberToken   *string    `json:"-"`
 	IsAdmin         bool       `json:"is_admin"`
-	CreatedAt      time.Time  `json:"created_at"`
+	CreatedAt       time.Time  `json:"created_at"`
 	UpdatedAt       time.Time  `json:"updated_at"`
 
 	Posts []Post `json:"posts,omitzero" model:"has_many"`

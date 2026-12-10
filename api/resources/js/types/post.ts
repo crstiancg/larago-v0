@@ -1,3 +1,4 @@
+import type { Abilities } from './auth';
 import type { Product } from './product';
 import type { Task } from './task';
 
@@ -24,6 +25,7 @@ export interface Post {
     products_count?: number;
     tasks?: Task[];
     open_tasks_count?: number;
+    can?: Abilities;
 }
 
 export type PostFilter = 'published' | 'draft';

@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 
+import type { SharedProps } from '../types/auth';
 import { GoArtwork } from '../welcome/artwork';
 
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
 }
 
 export default function Welcome({ laravelVersion }: Props) {
+    const { user } = usePage<SharedProps>().props.auth;
+
     return (
         <>
             <Head title="Laravel" />
@@ -59,10 +62,10 @@ export default function Welcome({ laravelVersion }: Props) {
                             <ul className="flex gap-3 text-sm leading-normal">
                                 <li>
                                     <Link
-                                        href="/products"
+                                        href={user ? '/products' : '/login'}
                                         className="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
                                     >
-                                        Products
+                                        {user ? 'Go to products' : 'Log in'}
                                     </Link>
                                 </li>
                                 <li>

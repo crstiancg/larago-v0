@@ -318,7 +318,7 @@ func TestATaskCanBeDeleted(t *testing.T) {
 }
 
 func TestDeletingAPostDeletesOnlyItsTasks(t *testing.T) {
-	client, _ := signedIn(t)
+	client := signedInAdmin(t)
 	post := client.Create(factories.Post)
 	product := client.Create(factories.Product, func(p *models.Product) { p.ID = post.ID })
 	client.CreateMany(2, factories.Task.For("taskable", post))
@@ -333,7 +333,7 @@ func TestDeletingAPostDeletesOnlyItsTasks(t *testing.T) {
 }
 
 func TestDeletingAProductDeletesOnlyItsTasks(t *testing.T) {
-	client, _ := signedIn(t)
+	client := signedInAdmin(t)
 	product := client.Create(factories.Product)
 	client.CreateMany(2, factories.Task.For("taskable", product))
 	other := client.Create(factories.Task)

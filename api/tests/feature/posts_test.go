@@ -188,8 +188,6 @@ func TestAPostNeedsValidInput(t *testing.T) {
 		field string
 		value string
 	}{
-		"author is required":          {"user_id", ""},
-		"author must exist":           {"user_id", "999999"},
 		"title is required":           {"title", ""},
 		"slug is required":            {"slug", ""},
 		"body is required":            {"body", ""},
@@ -301,7 +299,7 @@ func TestTheEditPostPageRendersWithFormData(t *testing.T) {
 		AssertInertia("Posts/Edit").
 		AssertProp("post.id", post.ID).
 		AssertProp("post.products.0.id", product.ID).
-		AssertProp("users.0.id", post.UserID)
+		AssertPropMissing("users")
 }
 
 func TestAPostCanBeUpdatedAndItsProductsSynced(t *testing.T) {

@@ -9,21 +9,24 @@ import type { Post, PostFilter } from '../../types/post';
 interface Props {
     posts: Paginated<Post>;
     filters: { search: string; status: PostFilter | '' };
+    can_create: boolean;
 }
 
-export default function Index({ posts, filters }: Props) {
+export default function Index({ posts, filters, can_create }: Props) {
     return (
         <AppLayout>
             <Head title="Posts" />
 
             <div className="mb-6 flex items-center justify-between">
                 <h1 className="text-xl font-semibold">Posts</h1>
-                <Link
-                    href="/posts/create"
-                    className="rounded-md border border-gray-900 bg-gray-900 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
-                >
-                    New post
-                </Link>
+                {can_create && (
+                    <Link
+                        href="/posts/create"
+                        className="rounded-md border border-gray-900 bg-gray-900 px-3 py-1.5 text-sm text-white hover:bg-gray-700"
+                    >
+                        New post
+                    </Link>
+                )}
             </div>
 
             <Form action="/posts" method="get" className="mb-4 flex gap-2 text-sm">
@@ -81,18 +84,25 @@ export default function Index({ posts, filters }: Props) {
                                     <PublishedBadge post={post} />
                                 </td>
                                 <td className="flex justify-end gap-3 px-4 py-2">
-                                    <Link href={`/posts/${post.id}/edit`} className="text-gray-700 hover:text-gray-900">
-                                        Edit
-                                    </Link>
-                                    <Link
-                                        href={`/posts/${post.id}`}
-                                        method="delete"
-                                        as="button"
-                                        onBefore={() => confirm(`Delete ${post.title}?`)}
-                                        className="text-red-700 hover:text-red-900"
-                                    >
-                                        Delete
-                                    </Link>
+                                    {post.can?.update && (
+                                        <Link
+                                            href={`/posts/${post.id}/edit`}
+                                            className="text-gray-700 hover:text-gray-900"
+                                        >
+                                            Edit
+                                        </Link>
+                                    )}
+                                    {post.can?.delete && (
+                                        <Link
+                                            href={`/posts/${post.id}`}
+                                            method="delete"
+                                            as="button"
+                                            onBefore={() => confirm(`Delete ${post.title}?`)}
+                                            className="text-red-700 hover:text-red-900"
+                                        >
+                                            Delete
+                                        </Link>
+                                    )}
                                 </td>
                             </tr>
                         ))}
